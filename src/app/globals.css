@@ -1,0 +1,405 @@
+@import "tailwindcss";
+
+:root {
+  --background: #142c24;
+  --foreground: #1e2420;
+  --christmas-pine: #14533c;
+  --christmas-pine-deep: #0b241b;
+  --christmas-red: #b71c2b;
+  --christmas-red-dark: #88121e;
+  --rosa-mexicano: #c2185b;
+  --turquesa-talavera: #0e6f78;
+  --oro-cempasuchil: #d99a26;
+  --terracota: #b84d2a;
+  --cream-paper: #fff8eb;
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Fondo festivo de posada navideña mexicana */
+.festive-bg {
+  background-color: #102a21;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(194, 24, 91, 0.28) 0%, transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(217, 154, 38, 0.26) 0%, transparent 42%),
+    radial-gradient(circle at 20% 88%, rgba(14, 111, 120, 0.30) 0%, transparent 44%),
+    radial-gradient(circle at 82% 85%, rgba(183, 28, 43, 0.24) 0%, transparent 44%),
+    linear-gradient(180deg, #0b221a 0%, #13362a 50%, #0d261d 100%);
+}
+
+/* Borde tipo sarape / papel picado mexicano para los frames principales */
+.sarape-stripe {
+  background: linear-gradient(
+    90deg,
+    #b71c2b 0%,
+    #b71c2b 12.5%,
+    #d99a26 12.5%,
+    #d99a26 25%,
+    #c2185b 25%,
+    #c2185b 37.5%,
+    #0e6f78 37.5%,
+    #0e6f78 50%,
+    #14533c 50%,
+    #14533c 62.5%,
+    #f0b429 62.5%,
+    #f0b429 75%,
+    #b71c2b 75%,
+    #b71c2b 87.5%,
+    #c2185b 87.5%,
+    #c2185b 100%
+  );
+}
+
+/* Marco colorido exterior para las tarjetas de información */
+.mexican-frame-left {
+  background: linear-gradient(
+    135deg,
+    #c2185b 0%,
+    #d99a26 28%,
+    #b71c2b 58%,
+    #14533c 82%,
+    #0e6f78 100%
+  );
+}
+
+.mexican-frame-right {
+  background: linear-gradient(
+    135deg,
+    #0e6f78 0%,
+    #14533c 28%,
+    #d99a26 55%,
+    #c2185b 80%,
+    #b71c2b 100%
+  );
+}
+
+/* Fondo interior cálido con patrón sutil de talavera / diamantes */
+.mexican-panel-left {
+  background-color: #fff6e8;
+  background-image:
+    radial-gradient(rgba(194, 24, 91, 0.06) 1.25px, transparent 1.25px),
+    radial-gradient(rgba(217, 154, 38, 0.08) 1.25px, transparent 1.25px),
+    linear-gradient(180deg, #fff1f5 0%, #fff8eb 34%, #fef3df 100%);
+  background-size: 26px 26px, 26px 26px, 100% 100%;
+  background-position: 0 0, 13px 13px, 0 0;
+}
+
+.mexican-panel-right {
+  background-color: #f4fbf9;
+  background-image:
+    radial-gradient(rgba(14, 111, 120, 0.07) 1.25px, transparent 1.25px),
+    radial-gradient(rgba(217, 154, 38, 0.07) 1.25px, transparent 1.25px),
+    linear-gradient(180deg, #eefaf7 0%, #fffaf0 38%, #f4faf7 100%);
+  background-size: 26px 26px, 26px 26px, 100% 100%;
+  background-position: 0 0, 13px 13px, 0 0;
+}
+
+/* Borde clásico de correo aéreo con toque mexicano-navideño */
+.postcard-border {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #b71c2b 0px,
+    #b71c2b 10px,
+    #fff8eb 10px,
+    #fff8eb 16px,
+    #c2185b 16px,
+    #c2185b 24px,
+    #fff8eb 24px,
+    #fff8eb 30px,
+    #14533c 30px,
+    #14533c 40px,
+    #d99a26 40px,
+    #d99a26 45px,
+    #0e6f78 45px,
+    #0e6f78 53px,
+    #fff8eb 53px,
+    #fff8eb 59px
+  );
+}
+
+/* Nieve suave flotando */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.78;
+  }
+  88% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(24px, 108vh, 0) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.snowflake {
+  position: fixed;
+  top: -5%;
+  color: rgba(255, 250, 240, 0.78);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* Luces navideñas parpadeantes */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1.15);
+  }
+  50% {
+    opacity: 0.52;
+    transform: scale(0.92);
+    filter: brightness(0.85);
+  }
+}
+
+.light-bulb {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+/* Balanceo suave de piñata */
+@keyframes pinata-sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.pinata-sway {
+  transform-origin: top center;
+  animation: pinata-sway 4.2s ease-in-out infinite;
+}
+
+/* Animaciones para la escena de niños pegándole a la piñata en Correo Aéreo */
+@keyframes stick-swing {
+  0%,
+  100% {
+    transform: rotate(-28deg);
+  }
+  38% {
+    transform: rotate(-48deg);
+  }
+  52% {
+    transform: rotate(18deg);
+  }
+  65% {
+    transform: rotate(6deg);
+  }
+}
+
+.stick-swing {
+  transform-box: fill-box;
+  transform-origin: 18% 72%;
+  animation: stick-swing 2.1s ease-in-out infinite;
+}
+
+@keyframes pinata-hit {
+  0%,
+  46%,
+  100% {
+    transform: rotate(-2deg) translateX(0px);
+  }
+  54% {
+    transform: rotate(16deg) translateX(6px);
+  }
+  64% {
+    transform: rotate(-11deg) translateX(-4px);
+  }
+  78% {
+    transform: rotate(6deg) translateX(2px);
+  }
+}
+
+.pinata-hit {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: pinata-hit 2.1s ease-in-out infinite;
+}
+
+@keyframes kid-cheer {
+  0%,
+  45%,
+  100% {
+    transform: translateY(0px);
+  }
+  58% {
+    transform: translateY(-6px);
+  }
+  72% {
+    transform: translateY(0px);
+  }
+  84% {
+    transform: translateY(-3px);
+  }
+}
+
+.kid-cheer {
+  animation: kid-cheer 2.1s ease-in-out infinite;
+}
+
+@keyframes confetti-burst {
+  0%,
+  48% {
+    opacity: 0;
+    transform: scale(0.3) translateY(0px);
+  }
+  54% {
+    opacity: 1;
+    transform: scale(1.05) translateY(-4px);
+  }
+  85% {
+    opacity: 0.9;
+    transform: scale(1.2) translateY(10px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25) translateY(16px);
+  }
+}
+
+.confetti-burst {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: confetti-burst 2.1s ease-out infinite;
+}
+
+/* Animaciones para la escena de niños pidiendo posada */
+@keyframes candle-flicker {
+  0%,
+  100% {
+    transform: scale(1) translateY(0px);
+    opacity: 0.95;
+  }
+  35% {
+    transform: scale(1.14, 0.94) translateY(-1px);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(0.92, 1.08) translateY(0.5px);
+    opacity: 0.85;
+  }
+}
+
+.candle-flicker {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: candle-flicker 1.3s ease-in-out infinite;
+}
+
+@keyframes posada-walk {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+.posada-walk {
+  animation: posada-walk 1.8s ease-in-out infinite;
+}
+
+@keyframes posada-note {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 4px) scale(0.8);
+  }
+  25% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(12px, -14px) scale(1.1);
+  }
+}
+
+.posada-note {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: posada-note 2.8s ease-in-out infinite;
+}
+
+@keyframes lantern-glow {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.52;
+    transform: scale(1.1);
+  }
+}
+
+.lantern-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lantern-glow 2.4s ease-in-out infinite;
+}
+
+/* Fondo colorido para la postal de Correo Aéreo */
+.correo-aereo-card {
+  background-color: #fffaf0;
+  background-image:
+    radial-gradient(circle at 8% 15%, rgba(194, 24, 91, 0.10) 0%, transparent 40%),
+    radial-gradient(circle at 92% 18%, rgba(14, 111, 120, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 50% 95%, rgba(217, 154, 38, 0.14) 0%, transparent 48%),
+    radial-gradient(rgba(194, 24, 91, 0.05) 1.2px, transparent 1.2px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+}
+
+/* Flotado sutil */
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.float-gentle {
+  animation: gentle-float 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .light-bulb,
+  .pinata-sway,
+  .stick-swing,
+  .pinata-hit,
+  .kid-cheer,
+  .confetti-burst,
+  .candle-flicker,
+  .posada-walk,
+  .posada-note,
+  .lantern-glow,
+  .float-gentle {
+    animation: none;
+  }
+}
